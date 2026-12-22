@@ -242,11 +242,11 @@ console.log("Dir: ", tmpobj.name);
 
 ### mkstemp like, asynchronously
 
-Creates a new temporary directory with mode `0700` and filename like `/tmp/tmp-nk2J1u`.
+Creates a temporary directory with mode `0700` and a name like `tmp-nk2J1u` in the system temporary directory.
 
 ```javascript
 var tmp = require('tmp-promise');
-tmp.dir({ template: '/tmp/tmp-XXXXXX' }).then(console.log);
+tmp.dir({ template: 'tmp-XXXXXX' }).then(console.log);
 ```
 
 
@@ -257,7 +257,7 @@ This will behave similarly to the asynchronous version.
 ```javascript
 var tmp = require('tmp-promise');
 
-var tmpobj = tmp.dirSync({ template: '/tmp/tmp-XXXXXX' });
+var tmpobj = tmp.dirSync({ template: 'tmp-XXXXXX' });
 console.log("Dir: ", tmpobj.name);
 ```
 
@@ -268,9 +268,9 @@ The `tmpName()` function accepts the `prefix`, `postfix`, `dir`, etc. parameters
 ```javascript
 var tmp = require('tmp-promise');
 
-tmp.tmpName({ template: '/tmp/tmp-XXXXXX' }).then(path =>
+tmp.tmpName({ template: 'tmp-XXXXXX' }).then(path => {
     console.log("Created temporary filename: ", path);
-);
+});
 ```
 
 ### Synchronous filename generation
@@ -279,7 +279,7 @@ The `tmpNameSync()` function works similarly to `tmpName()`.
 
 ```javascript
 var tmp = require('tmp-promise');
-var tmpname = tmp.tmpNameSync({ template: '/tmp/tmp-XXXXXX' });
+var tmpname = tmp.tmpNameSync({ template: 'tmp-XXXXXX' });
 console.log("Created temporary filename: ", tmpname);
 ```
 
